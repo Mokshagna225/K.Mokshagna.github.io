@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       SEO & Open Graph Meta Tags
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>K. Mokshagna | Frontend Web Developer</title>
+  <meta name="description" content="K. Mokshagna is a frontend web developer specialising in semantic HTML5, accessible interfaces, and responsive design. Available for freelance and full-time roles." />
+  <meta name="keywords" content="frontend developer, web developer, HTML5, CSS3, JavaScript, portfolio, accessible design" />
+  <meta name="author" content="K. Mokshagna" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://alexmorgan.dev/" />
+
+  <!-- Open Graph (social sharing) -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://kmokshagna.dev/" />
+  <meta property="og:title"       content="K. Mokshagna | Frontend Web Developer" />
+  <meta property="og:description" content="Semantic HTML5, accessible interfaces, and responsive design — built with care." />
+  <meta property="og:image"       content="https://kmokshagna.dev/assets/og-cover.png" />
+  <meta property="og:image:alt"   content="Preview of K. Mokshagna's portfolio website" />
+  <meta property="og:locale"      content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:site"        content="@kmokshagna" />
+  <meta name="twitter:title"       content="K. Mokshagna | Frontend Web Developer" />
+  <meta name="twitter:description" content="Semantic HTML5, accessible interfaces, and responsive design — built with care." />
+  <meta name="twitter:image"       content="https://kmokshagna.dev/assets/og-cover.png" />
+  <meta name="twitter:image:alt"   content="Preview of K. Mokshagna's portfolio website" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "K. Mokshagna",
+    "url": "https://kmokshagna.dev",
+    "jobTitle": "Frontend Web Developer",
+    "email": "hello@kmokshagna.dev",
+    "sameAs": [
+      "https://github.com/kmokshagna",
+      "https://linkedin.com/in/kmokshagna"
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+  <!-- Fonts (Google Fonts – Syne display + Inter body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+       Minimal Baseline Styles (Assignment 1 = structure focus)
+       Full visual design handled in Assignment 2.
+  ============================================================ -->
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Skip-to-content link (WCAG 2.4.1) ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: #6366f1;
+      color: #fff;
+      padding: .5rem 1rem;
+      border-radius: 0 0 .5rem .5rem;
+      font-family: Inter, sans-serif;
+      font-size: .875rem;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 9999;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 0; outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+    /* ── Base typography ── */
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+    h1, h2, h3, h4 { font-family: Syne, sans-serif; line-height: 1.2; }
+    a { color: #6366f1; }
+    a:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+    img { max-width: 100%; display: block; }
+
+    /* ── Layout helpers ── */
+    .container { max-width: 1120px; margin-inline: auto; padding-inline: 1.5rem; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* ── Navigation ── */
+    .site-header {
+      background: #0b1120;
+      color: #f0f4ff;
+      padding-block: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .site-logo {
+      font-family: Syne, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #f0f4ff;
+      text-decoration: none;
+      letter-spacing: -.5px;
+    }
+    .site-logo:focus-visible { outline-color: #f59e0b; }
+
+    /* Hamburger (keyboard-accessible) */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 2px solid #6366f1;
+      color: #f0f4ff;
+      border-radius: .375rem;
+      padding: .375rem .625rem;
+      cursor: pointer;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .nav-toggle:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    @media (max-width: 640px) { .nav-toggle { display: block; } }
+
+    .primary-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .primary-nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: .9375rem;
+      font-weight: 500;
+      transition: color .15s;
+    }
+    .primary-nav a:hover,
+    .primary-nav a[aria-current="page"] { color: #f0f4ff; }
+    .primary-nav a[aria-current="page"] {
+      border-bottom: 2px solid #6366f1;
+      padding-bottom: 2px;
+    }
+    @media (max-width: 640px) {
+      .primary-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: #0b1120;
+        padding: 1rem 1.5rem 1.5rem;
+      }
+      .primary-nav.is-open { display: block; }
+      .primary-nav ul { flex-direction: column; gap: 1rem; }
+    }
+
+    /* ── Sections ── */
+    section { padding-block: 5rem; }
+    section + section { border-top: 1px solid #e2e8f0; }
+
+    /* ── Hero ── */
+    #hero {
+      background: #0b1120;
+      color: #f0f4ff;
+      padding-block: 6rem 5rem;
+    }
+    #hero .hero-eyebrow {
+      display: inline-block;
+      font-size: .8125rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #6366f1;
+      margin-bottom: .75rem;
+    }
+    #hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); color: #f0f4ff; margin-bottom: 1rem; }
+    #hero h1 span { color: #6366f1; }
+    #hero .hero-tagline { font-size: 1.125rem; color: #94a3b8; max-width: 55ch; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.5rem;
+      border-radius: .5rem;
+      font-weight: 600;
+      font-size: .9375rem;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .btn:hover { opacity: .85; }
+    .btn-primary { background: #6366f1; color: #fff; }
+    .btn-outline { border: 2px solid #6366f1; color: #6366f1; background: transparent; }
+    .btn:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+
+    /* ── About ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) { #about .about-grid { grid-template-columns: 1fr; } }
+    #about .about-avatar {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 1rem;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: #e2e8f0; /* placeholder */
+    }
+    #about h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin-bottom: 1rem; }
+    #about p + p { margin-top: .75rem; }
+
+    /* Skills list */
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.5rem;
+    }
+    .skills-list li {
+      background: #ede9fe;
+      color: #4338ca;
+      font-size: .8125rem;
+      font-weight: 600;
+      padding: .25rem .75rem;
+      border-radius: 99px;
+    }
+
+    /* ── Projects ── */
+    #projects h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin-bottom: 2.5rem; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .2s;
+    }
+    .project-card:hover { box-shadow: 0 8px 24px rgba(99,102,241,.12); }
+    .project-card img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+    .project-card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+    .project-card-body h3 { font-size: 1.125rem; margin-bottom: .5rem; }
+    .project-card-body p { font-size: .9375rem; color: #475569; flex: 1; }
+    .project-tags {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .375rem;
+      margin-top: 1rem;
+    }
+    .project-tags li {
+      font-size: .75rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: .2rem .6rem;
+      border-radius: 99px;
+    }
+    .project-links { display: flex; gap: .75rem; margin-top: 1.25rem; }
+    .project-links a {
+      font-size: .875rem;
+      font-weight: 600;
+      color: #6366f1;
+      text-decoration: none;
+    }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* ── Experience (timeline) ── */
+    #experience h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin-bottom: 2.5rem; }
+    .timeline { list-style: none; position: relative; padding-left: 1.75rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: .5rem; bottom: .5rem;
+      width: 2px;
+      background: #e2e8f0;
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.875rem;
+      top: .375rem;
+      width: .75rem; height: .75rem;
+      border-radius: 50%;
+      background: #6366f1;
+      border: 2px solid #fff;
+      outline: 2px solid #6366f1;
+    }
+    .timeline-item time {
+      display: block;
+      font-size: .8125rem;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-bottom: .25rem;
+    }
+    .timeline-item h3 { font-size: 1.0625rem; margin-bottom: .125rem; }
+    .timeline-item .org {
+      font-size: .9375rem;
+      color: #6366f1;
+      font-weight: 500;
+      margin-bottom: .5rem;
+      display: block;
+    }
+    .timeline-item p { font-size: .9375rem; color: #475569; }
+
+    /* ── Contact ── */
+    #contact { background: #f0f4ff; }
+    #contact h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin-bottom: .75rem; }
+    #contact .contact-intro { color: #475569; margin-bottom: 2rem; max-width: 55ch; }
+
+    /* Form */
+    .contact-form { max-width: 600px; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: .9375rem;
+      font-weight: 600;
+      margin-bottom: .375rem;
+      color: #1e293b;
+    }
+    .form-group label .required {
+      color: #ef4444;
+      margin-left: .2rem;
+      font-size: .75rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: .5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #1e293b;
+      background: #fff;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,.2);
+    }
+    .form-group textarea { min-height: 140px; resize: vertical; }
+    .form-hint { font-size: .8125rem; color: #64748b; margin-top: .375rem; }
+    .form-error { font-size: .8125rem; color: #ef4444; margin-top: .375rem; display: none; }
+    .form-group input[aria-invalid="true"],
+    .form-group textarea[aria-invalid="true"] {
+      border-color: #ef4444;
+    }
+    .form-group input[aria-invalid="true"] + .form-error,
+    .form-group textarea[aria-invalid="true"] + .form-error { display: block; }
+
+    .form-submit {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-submit {
+      background: #6366f1;
+      color: #fff;
+      border: none;
+      padding: .875rem 2rem;
+      border-radius: .5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-submit:hover { background: #4f46e5; }
+    .btn-submit:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+
+    /* Status message (ARIA live region) */
+    #form-status {
+      padding: .75rem 1rem;
+      border-radius: .5rem;
+      font-size: .9375rem;
+      font-weight: 500;
+      display: none;
+    }
+    #form-status.success { background: #d1fae5; color: #065f46; display: block; }
+    #form-status.error   { background: #fee2e2; color: #991b1b; display: block; }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: #0b1120;
+      color: #94a3b8;
+      padding-block: 2.5rem;
+      text-align: center;
+    }
+    .site-footer .footer-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .site-footer .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: .9375rem;
+      transition: color .15s;
+    }
+    .site-footer .footer-links a:hover { color: #f0f4ff; }
+    .site-footer small { font-size: .8125rem; }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============================================================
+       SKIP NAVIGATION (WCAG 2.4.1 – Bypass Blocks)
+  ============================================================ -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ============================================================
+       HEADER / PRIMARY NAVIGATION
+       role="banner" is implicit on <header> at page level
+  ============================================================ -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <a href="#hero" class="site-logo" aria-label="K. Mokshagna – home">KM</a>
+
+      <!-- Hamburger toggle for mobile -->
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >☰</button>
+
+      <!-- Primary navigation -->
+      <nav
+        id="primary-nav"
+        class="primary-nav"
+        aria-label="Primary navigation"
+        role="navigation"
+      >
+        <ul role="list">
+          <li><a href="#hero"       aria-current="page">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- ── HERO SECTION ── -->
+    <section
+      id="hero"
+      aria-labelledby="hero-heading"
+    >
+      <div class="container">
+        <p class="hero-eyebrow" aria-hidden="true">Frontend Developer · Mumbai, IN</p>
+        <h1 id="hero-heading">
+          Building the web<br />
+          <span>one pixel at a time.</span>
+        </h1>
+        <p class="hero-tagline">
+          Hi, I'm <strong>K. Mokshagna</strong> — a frontend web developer who crafts
+          fast, accessible, and beautifully structured digital experiences.
+        </p>
+        <div class="hero-actions" role="group" aria-label="Primary actions">
+          <a href="#projects" class="btn btn-primary">View my work</a>
+          <a href="#contact"  class="btn btn-outline">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT SECTION ── -->
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+    >
+      <div class="container">
+        <div class="about-grid">
+          <!-- Avatar -->
+          <div>
+            <img
+              src="/assets/avatar.jpg"
+              alt="K. Mokshagna smiling, wearing a navy shirt, sitting at a desk with a laptop"
+              class="about-avatar"
+              width="260"
+              height="260"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Bio -->
+          <div>
+            <h2 id="about-heading">About me</h2>
+            <p>
+              I'm a self-taught frontend developer with a passion for semantic markup,
+              web performance, and inclusive design. I believe every website should work
+              beautifully for everyone — regardless of device, connection speed, or ability.
+            </p>
+            <p>
+              Currently completing a structured web development curriculum while building
+              real-world projects. I'm actively seeking my first professional role where I
+              can contribute clean code and user-centred thinking.
+            </p>
+            <p>
+              Outside of code I enjoy reading about cognitive psychology, contributing to
+              open-source accessibility audits, and long walks along Marine Drive.
+            </p>
+
+            <!-- Skills as a list for screen readers -->
+            <h3 class="visually-hidden">Technical skills</h3>
+            <ul class="skills-list" role="list" aria-label="Technical skills">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript (ES6+)</li>
+              <li>Responsive Design</li>
+              <li>WCAG 2.2</li>
+              <li>Git &amp; GitHub</li>
+              <li>Figma</li>
+              <li>Web Performance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS SECTION ── -->
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+    >
+      <div class="container">
+        <h2 id="projects-heading">Selected projects</h2>
+
+        <!-- Projects grid -->
+        <div
+          class="projects-grid"
+          role="list"
+          aria-label="Portfolio projects"
+        >
+
+          <!-- Project Card 1 -->
+          <article
+            class="project-card"
+            role="listitem"
+            aria-labelledby="proj1-title"
+          >
+            <img
+              src="/assets/project-portfolio.png"
+              alt="Screenshot of a portfolio website with a dark navy header and indigo accent colours"
+              width="600"
+              height="338"
+              loading="lazy"
+            />
+            <div class="project-card-body">
+              <h3 id="proj1-title">Personal Portfolio Website</h3>
+              <p>
+                A fully accessible, semantic portfolio built from scratch — scoring 100 on
+                Lighthouse Accessibility, SEO, and Best Practices audits.
+              </p>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>ARIA</li>
+                <li>SEO</li>
+              </ul>
+              <div class="project-links">
+                <a
+                  href="https://github.com/alexmorgandev/portfolio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Personal Portfolio Website source code on GitHub (opens in new tab)"
+                >GitHub</a>
+                <a
+                  href="https://alexmorgan.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Personal Portfolio Website live demo (opens in new tab)"
+                >Live demo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 2 -->
+          <article
+            class="project-card"
+            role="listitem"
+            aria-labelledby="proj2-title"
+          >
+            <img
+              src="/assets/project-todo.png"
+              alt="Screenshot of a to-do list app with light background, coloured task tags, and a filter bar"
+              width="600"
+              height="338"
+              loading="lazy"
+            />
+            <div class="project-card-body">
+              <h3 id="proj2-title">Task Manager App</h3>
+              <p>
+                A client-side task management application with full CRUD operations,
+                localStorage persistence, and keyboard-navigable filtering.
+              </p>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>localStorage</li>
+              </ul>
+              <div class="project-links">
+                <a
+                  href="https://github.com/alexmorgandev/task-manager"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Task Manager App source code on GitHub (opens in new tab)"
+                >GitHub</a>
+                <a
+                  href="https://tasks.alexmorgan.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Task Manager App live demo (opens in new tab)"
+                >Live demo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 3 -->
+          <article
+            class="project-card"
+            role="listitem"
+            aria-labelledby="proj3-title"
+          >
+            <img
+              src="/assets/project-weather.png"
+              alt="Screenshot of a weather dashboard showing temperature, humidity, and wind speed cards for Mumbai"
+              width="600"
+              height="338"
+              loading="lazy"
+            />
+            <div class="project-card-body">
+              <h3 id="proj3-title">Weather Dashboard</h3>
+              <p>
+                A real-time weather app using the OpenWeatherMap REST API, async/await,
+                and graceful error handling for failed network requests.
+              </p>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>JavaScript</li>
+                <li>Fetch API</li>
+                <li>REST</li>
+                <li>JSON</li>
+              </ul>
+              <div class="project-links">
+                <a
+                  href="https://github.com/alexmorgandev/weather-dashboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Weather Dashboard source code on GitHub (opens in new tab)"
+                >GitHub</a>
+                <a
+                  href="https://weather.alexmorgan.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Weather Dashboard live demo (opens in new tab)"
+                >Live demo</a>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.projects-grid -->
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE SECTION ── -->
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+    >
+      <div class="container">
+        <h2 id="experience-heading">Experience &amp; education</h2>
+
+        <ol class="timeline" aria-label="Experience and education timeline">
+
+          <li class="timeline-item">
+            <time datetime="2024-06">June 2024 – Present</time>
+            <h3>Frontend Web Development Curriculum</h3>
+            <span class="org">Self-directed · Online</span>
+            <p>
+              Completing a structured 5-module programme covering semantic HTML5, advanced CSS3,
+              JavaScript, async APIs, and full-stack deployment. Building real projects at each stage.
+            </p>
+          </li>
+
+          <li class="timeline-item">
+            <time datetime="2023-09">September 2023 – May 2024</time>
+            <h3>Open Source Contributor</h3>
+            <span class="org">Various GitHub Projects</span>
+            <p>
+              Submitted accessibility patches and documentation improvements to five open-source
+              repositories, focusing on ARIA label corrections and keyboard navigation fixes.
+            </p>
+          </li>
+
+          <li class="timeline-item">
+            <time datetime="2020-06">June 2020 – August 2023</time>
+            <h3>Bachelor of Science, Computer Applications</h3>
+            <span class="org">University of Mumbai</span>
+            <p>
+              Graduated with first class distinction. Focused on data structures, web technologies,
+              and human-computer interaction. Final-year project: an accessible e-learning portal.
+            </p>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── CONTACT SECTION ── -->
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+    >
+      <div class="container">
+        <h2 id="contact-heading">Get in touch</h2>
+        <p class="contact-intro">
+          Have a project in mind, a question, or just want to say hello? Fill in the form
+          below and I'll get back to you within 48 hours.
+        </p>
+
+        <!-- ARIA live region for form status announcements -->
+        <div
+          id="form-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+
+        <form
+          class="contact-form"
+          id="contact-form"
+          action="/api/contact"
+          method="POST"
+          novalidate
+          aria-labelledby="contact-heading"
+        >
+          <!-- Full name -->
+          <div class="form-group">
+            <label for="name">
+              Full name
+              <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              autocomplete="name"
+              aria-required="true"
+              aria-describedby="name-error"
+              placeholder="e.g. Priya Sharma"
+            />
+            <span class="form-error" id="name-error" role="alert">
+              Please enter your full name.
+            </span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">
+              Email address
+              <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="email-hint email-error"
+              placeholder="you@example.com"
+            />
+            <span class="form-hint" id="email-hint">
+              I'll reply to this address. It won't be shared with anyone.
+            </span>
+            <span class="form-error" id="email-error" role="alert">
+              Please enter a valid email address.
+            </span>
+          </div>
+
+          <!-- Subject (dropdown) -->
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" autocomplete="off">
+              <option value="">Select a subject…</option>
+              <option value="freelance">Freelance project</option>
+              <option value="job">Job opportunity</option>
+              <option value="collaboration">Collaboration</option>
+              <option value="general">General enquiry</option>
+            </select>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label for="message">
+              Message
+              <span class="required" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              aria-required="true"
+              aria-describedby="message-hint message-error"
+              placeholder="Tell me about your project or question…"
+            ></textarea>
+            <span class="form-hint" id="message-hint">
+              Please include as much detail as helpful. Minimum 20 characters.
+            </span>
+            <span class="form-error" id="message-error" role="alert">
+              Please enter a message (at least 20 characters).
+            </span>
+          </div>
+
+          <!-- Honeypot (hidden from humans, catches bots) -->
+          <div aria-hidden="true" style="display:none;">
+            <label for="website">Website (leave blank)</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn-submit">
+              Send message
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main><!-- /#main-content -->
+
+  <!-- ============================================================
+       FOOTER
+       role="contentinfo" is implicit on <footer> at page level
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links" role="list">
+          <li>
+            <a
+              href="https://github.com/kmokshagna"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="K. Mokshagna on GitHub (opens in new tab)"
+            >GitHub</a>
+          </li>
+          <li>
+            <a
+              href="https://linkedin.com/in/kmokshagna"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="K. Mokshagna on LinkedIn (opens in new tab)"
+            >LinkedIn</a>
+          </li>
+          <li>
+            <a href="mailto:hello@kmokshagna.dev" aria-label="Email K. Mokshagna">
+              hello@kmokshagna.dev
+            </a>
+          </li>
+          <li><a href="/privacy">Privacy policy</a></li>
+        </ul>
+      </nav>
+      <small>
+        <span aria-hidden="true">©</span>
+        <span class="visually-hidden">Copyright</span>
+        <span id="footer-year"></span> K. Mokshagna. Built with semantic HTML5 &amp; CSS3.
+      </small>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPTS  (lightweight — no framework)
+  ============================================================ -->
+  <script>
+    /* ── Dynamic copyright year ── */
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    /* ── Mobile navigation toggle ── */
+    const toggle = document.querySelector('.nav-toggle');
+    const nav    = document.querySelector('.primary-nav');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', isOpen);
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+
+    /* Close nav when a link is clicked (single-page scroll) */
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+      });
+    });
+
+    /* ── aria-current: update on scroll (section spy) ── */
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.primary-nav a[href^="#"]');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            const isCurrent = link.getAttribute('href') === `#${entry.target.id}`;
+            link.toggleAttribute('aria-current', isCurrent);
+            if (isCurrent) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+
+    /* ── Contact form: client-side validation & submission ── */
+    const form       = document.getElementById('contact-form');
+    const statusBox  = document.getElementById('form-status');
+
+    function showError(inputId, errorId) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(errorId);
+      input.setAttribute('aria-invalid', 'true');
+      error.style.display = 'block';
+    }
+    function clearError(inputId, errorId) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(errorId);
+      input.removeAttribute('aria-invalid');
+      error.style.display = 'none';
+    }
+
+    /* Inline validation on blur */
+    document.getElementById('name').addEventListener('blur', function () {
+      this.value.trim() ? clearError('name', 'name-error') : showError('name', 'name-error');
+    });
+    document.getElementById('email').addEventListener('blur', function () {
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value.trim())
+        ? clearError('email', 'email-error')
+        : showError('email', 'email-error');
+    });
+    document.getElementById('message').addEventListener('blur', function () {
+      this.value.trim().length >= 20
+        ? clearError('message', 'message-error')
+        : showError('message', 'message-error');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const nameVal    = document.getElementById('name').value.trim();
+      const emailVal   = document.getElementById('email').value.trim();
+      const messageVal = document.getElementById('message').value.trim();
+
+      if (!nameVal)   { showError('name', 'name-error');       valid = false; }
+      else             clearError('name', 'name-error');
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal))
+                       { showError('email', 'email-error');     valid = false; }
+      else             clearError('email', 'email-error');
+
+      if (messageVal.length < 20)
+                       { showError('message', 'message-error'); valid = false; }
+      else             clearError('message', 'message-error');
+
+      if (!valid) {
+        /* Move focus to first invalid field */
+        form.querySelector('[aria-invalid="true"]')?.focus();
+        return;
+      }
+
+      /* Honeypot check */
+      if (document.getElementById('website').value) return;
+
+      /* Optimistic submission feedback */
+      statusBox.className = '';
+      statusBox.textContent = '';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: nameVal, email: emailVal, message: messageVal })
+        });
+
+        if (res.ok) {
+          statusBox.className = 'success';
+          statusBox.textContent = '✓ Message sent! I\'ll be in touch within 48 hours.';
+          form.reset();
+        } else {
+          throw new Error('Server error');
+        }
+      } catch {
+        statusBox.className = 'error';
+        statusBox.textContent = 'Something went wrong. Please email me directly at hello@kmokshagna.dev.';
+      }
+
+      statusBox.focus();
+    });
+  </script>
+</body>
+</html>
